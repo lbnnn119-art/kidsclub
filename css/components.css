@@ -108,9 +108,26 @@
 
 .footer { background: var(--bg); padding-block: clamp(1.75rem, 4.5vw, 3rem) clamp(1rem, 3vw, 1.5rem); margin-top: auto; }
 .footer__bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1rem; font-size: var(--fs-xs); color: var(--muted); }
-.role-switch { display: inline-flex; align-items: center; gap: 0.3rem; flex-wrap: wrap; }
-.role-switch__btn { font-size: var(--fs-xs); color: var(--muted); padding: 0.25rem 0.65rem; border-radius: var(--radius-pill); }
-.role-switch__btn.is-active { color: var(--green-dark); font-weight: 700; background: var(--green-soft); }
+
+body[data-role="guest"] .review-auth-note[data-show-for="guest"] {
+  display: block;
+  text-align: center;
+  max-width: 540px;
+  margin: 0.75rem auto 0;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
+.review-auth-note a {
+  text-decoration: underline;
+  font-weight: 600;
+  color: var(--green-dark);
+}
+
+button[disabled].btn {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
 
 @media (max-width: 425px) {
   .brand__city { display: none; }

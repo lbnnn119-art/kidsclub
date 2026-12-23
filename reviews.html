@@ -85,7 +85,7 @@
         <div class="form-panel" style="max-width:720px; margin-inline:auto;">
           <h2 class="mb-1" style="font-size:var(--fs-xl);">Оставить свой отзыв</h2>
           <p class="text-muted mb-3" style="font-size:var(--fs-sm);">
-            Отзыв сохраняется в браузере и сразу появляется в общем списке.
+            Отзыв сохраняется в базе и сразу появляется в общем списке.
           </p>
 
           <form data-review-form>
@@ -111,33 +111,30 @@
             </div>
 
             <button type="submit" class="btn btn--coral">Добавить отзыв</button>
+            <p class="review-auth-note mt-2" data-show-for="guest">
+              Оставлять отзывы могут только авторизованные родители и администратор. <a href="contacts.html#cabinet">Войти в кабинет</a>.
+            </p>
           </form>
         </div>
       </div>
-    </section>
 
-    <div class="wave-sep" aria-hidden="true">
-      <svg viewBox="0 0 1440 70" preserveAspectRatio="none">
-        <path d="M0,25 C420,75 1020,-15 1440,35 L1440,70 L0,70 Z" fill="#FBF8F1"/>
-      </svg>
-    </div>
+      <div class="wave-sep" aria-hidden="true">
+        <svg viewBox="0 0 1440 70" preserveAspectRatio="none">
+          <path d="M0,25 C420,75 1020,-15 1440,35 L1440,70 L0,70 Z" fill="#FBF8F1"/>
+        </svg>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
     <div class="container">
       <div class="footer__bottom" style="padding-top:0;">
         <span>&copy; 2026 Kids Club 56. г. Оренбург, ул. Уральская, 2/14.</span>
-        <div class="role-switch" aria-label="Переключатель роли">
-          <span class="text-muted">Роль:</span>
-          <button type="button" class="role-switch__btn is-active" data-role-set="guest">Гость</button>
-          <button type="button" class="role-switch__btn" data-role-set="user">Родитель</button>
-          <button type="button" class="role-switch__btn" data-role-set="admin">Админ</button>
-        </div>
+        <a href="contacts.html#cabinet" class="text-muted">Личный кабинет</a>
       </div>
     </div>
   </footer>
 
-  <script src="js/data.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

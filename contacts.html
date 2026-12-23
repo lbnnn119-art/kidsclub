@@ -141,6 +141,10 @@
                   <label for="regEmail" class="field__label">Email *</label>
                   <input type="email" id="regEmail" name="email" class="input" required />
                 </div>
+                <div class="field">
+                  <label for="regPass" class="field__label">Пароль *</label>
+                  <input type="password" id="regPass" name="password" class="input" minlength="4" required />
+                </div>
                 <button type="submit" class="btn btn--coral" style="width:100%;">Создать профиль</button>
               </form>
             </div>
@@ -155,7 +159,7 @@
               </div>
               <div class="flex-row">
                 <a href="admin.html" class="btn btn--primary btn--sm" data-show-for="admin">Админ-панель</a>
-                <button type="button" class="btn btn--outline btn--sm" data-role-set="guest">Выйти</button>
+                <button type="button" class="btn btn--outline btn--sm" data-logout>Выйти</button>
               </div>
             </div>
             <div class="grid-3" id="cabinetReviewsGrid"></div>
@@ -175,17 +179,11 @@
     <div class="container">
       <div class="footer__bottom" style="padding-top:0;">
         <span>&copy; 2026 Kids Club 56. г. Оренбург, ул. Уральская, 2/14.</span>
-        <div class="role-switch" aria-label="Переключатель роли">
-          <span class="text-muted">Роль:</span>
-          <button type="button" class="role-switch__btn is-active" data-role-set="guest">Гость</button>
-          <button type="button" class="role-switch__btn" data-role-set="user">Родитель</button>
-          <button type="button" class="role-switch__btn" data-role-set="admin">Админ</button>
-        </div>
+        <a href="contacts.html#cabinet" class="text-muted">Личный кабинет</a>
       </div>
     </div>
   </footer>
 
-  <script src="js/data.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
