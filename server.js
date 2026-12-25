@@ -22,15 +22,12 @@ const db = mysql.createPool({
 
 app.use(cors());
 app.use(express.json());
-app.use('/css', express.static(path.join(__dirname, 'css')));
-app.use('/js', express.static(path.join(__dirname, 'js')));
-app.use('/assets', express.static(path.join(__dirname, 'assets')));
 
-const PAGES = ['index.html', 'services.html', 'reviews.html', 'contacts.html', 'admin.html'];
-app.get('/', (_req, res) => res.sendFile(path.join(__dirname, 'index.html')));
-PAGES.forEach((file) => {
-  app.get(`/${file}`, (_req, res) => res.sendFile(path.join(__dirname, file)));
-});
+const PUBLIC_DIR = path.join(__dirname, 'public');
+
+app.use(express.static(PUBLIC_DIR));
+
+app.get('/', (_req, res) => res.sendFile(path.join(PUBLIC_DIR, 'index.html')));
 
 app.use((req, _res, next) => {
   const h = req.headers.authorization || '';
