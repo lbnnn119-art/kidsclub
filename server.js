@@ -63,15 +63,18 @@ const makeToken = (u) => jwt.sign(
 );
 
 app.post('/api/auth/login', wrap(async (req, res) => {
-  const login = String(req.body.email || '').trim().toLowerCase();
+  const email = String(req.body.email || '').trim().toLowerCase();
   const pass = String(req.body.password || '');
+  if (!email || !pass) return res.status(400).json({ error: 'Укажите email и пароль' });
+
   const [rows] = await db.query(
-    'SELECT id, full_name, email, phone, password_hash, role FROM users WHERE email = ? OR phone = ? LIMIT 1',
-    [login, login]
+    'SELECT id, full_name, email, phone, password_hash, role FROM users WHERE email = ? LIMIT 1',
+    [email]
   );
-  if (!rows.length) return res.status(401).json({ error: 'Пользователь не найден' });
+  if (!rows.length) return res.status(401).json({ error: 'Пользователь с таким email не найден' });
   const ok = await bcrypt.compare(pass, rows[0].password_hash);
   if (!ok) return res.status(401).json({ error: 'Неверный пароль' });
+
   const user = {
     id: rows[0].id,
     full_name: rows[0].full_name,
@@ -181,7 +184,7 @@ app.get('/api/gallery', wrap(async (_req, res) => {
 
 app.get('/api/reviews', wrap(async (_req, res) => {
   const [rows] = await db.query(
-    "SELECT id, user_id, service_id, author_name, child_info, avatar_url, rating, comment_text, DATE_FORMAT(created_at, '%Y-%m-%d') AS created_at FROM reviews ORDER BY id DESC"
+    "SELECT r.id, r.user_id, r.service_id, s.title AS service_title, r.author_name, r.child_info, r.avatar_url, r.rating, r.comment_text, DATE_FORMAT(r.created_at, '%Y-%m-%d') AS created_at FROM reviews r LEFT JOIN services s ON s.id = r.service_id ORDER BY r.id DESC"
   );
   res.json(rows);
 }));
@@ -192,7 +195,7 @@ app.post('/api/reviews', requireAuth, wrap(async (req, res) => {
     return res.status(400).json({ error: 'Заполните имя и текст отзыва' });
   }
   const srvId = Number(service_id);
-  const [srvRows] = await db.query('SELECT id FROM services WHERE id = ? LIMIT 1', [srvId || 0]);
+  const [srvRows] = await db.query('SELECT id, title FROM services WHERE id = ? LIMIT 1', [srvId || 0]);
   if (!srvRows.length) return res.status(400).json({ error: 'Выбранное направление не найдено' });
 
   const [r] = await db.query(
@@ -200,7 +203,7 @@ app.post('/api/reviews', requireAuth, wrap(async (req, res) => {
     [req.user.id, srvRows[0].id, String(author_name).trim(), String(child_info || '').trim(), String(comment_text).trim()]
   );
   const [rows] = await db.query(
-    "SELECT id, user_id, service_id, author_name, child_info, avatar_url, rating, comment_text, DATE_FORMAT(created_at, '%Y-%m-%d') AS created_at FROM reviews WHERE id = ?",
+    "SELECT r.id, r.user_id, r.service_id, s.title AS service_title, r.author_name, r.child_info, r.avatar_url, r.rating, r.comment_text, DATE_FORMAT(r.created_at, '%Y-%m-%d') AS created_at FROM reviews r LEFT JOIN services s ON s.id = r.service_id WHERE r.id = ?",
     [r.insertId]
   );
   res.status(201).json(rows[0]);
@@ -258,6 +261,9 @@ app.get('/api/users', requireAdmin, wrap(async (_req, res) => {
 app.use((err, _req, res, _next) => {
   if (err && err.code === 'ER_DUP_ENTRY') {
     return res.status(409).json({ error: 'Запись уже существует' });
+  }
+  if (err && err.code === 'ER_ROW_IS_REFERENCED_2') {
+    return res.status(409).json({ error: 'Нельзя удалить направление, к которому привязаны отзывы или фото' });
   }
   console.error(err);
   res.status(500).json({ error: 'Ошибка сервера' });
