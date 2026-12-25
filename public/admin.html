@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Админ-панель — Kids Club 56</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body data-role="guest">
+  <header class="topbar" id="topbar">
+    <div class="container topbar__inner">
+      <a href="index.html" class="brand" aria-label="Kids Club 56 — главная">
+        <img src="assets/logo.png" alt="Логотип Kids Club 56" class="brand__logo" />
+        <span>
+          <span class="brand__text">Kids Club 56</span>
+          <span class="brand__city">Администрирование</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Основное меню">
+        <a href="index.html" class="nav__link">Главная</a>
+        <a href="services.html" class="nav__link">Направления</a>
+        <a href="reviews.html" class="nav__link">Отзывы</a>
+        <a href="contacts.html" class="nav__link">Контакты</a>
+        <a href="admin.html" class="nav__link is-active" aria-current="page">Админ</a>
+      </nav>
+
+      <div class="topbar__actions">
+        <button type="button" class="btn btn--outline btn--sm btn--hide-sm" data-logout>Выйти</button>
+        <button type="button" class="burger" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false" aria-controls="drawer">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="Меню">
+      <div class="flex-row" style="justify-content:space-between;">
+        <span class="brand__text">Kids Club 56</span>
+        <button type="button" class="dlg__close" id="closeDrawerBtn" aria-label="Закрыть меню">&times;</button>
+      </div>
+      <ul class="drawer__list">
+        <li><a href="index.html" class="nav__link">Главная</a></li>
+        <li><a href="services.html" class="nav__link">Направления</a></li>
+        <li><a href="reviews.html" class="nav__link">Отзывы</a></li>
+        <li><a href="contacts.html" class="nav__link">Контакты</a></li>
+        <li><a href="admin.html" class="nav__link is-active">Админ</a></li>
+      </ul>
+      <div style="margin-top:auto;">
+        <button type="button" class="btn btn--outline" style="width:100%;" data-logout>Выйти</button>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section class="section section--sage">
+      <div class="container">
+        <div data-show-for="guest user">
+          <div class="form-panel" style="max-width:520px; margin-inline:auto;">
+            <span class="kicker kicker--coral">Доступ ограничен</span>
+            <h1 style="font-size:var(--fs-xl);">Раздел только для администратора</h1>
+            <p class="lead-muted" style="font-size:var(--fs-sm);">
+              Войдите в кабинет под аккаунтом администратора.
+            </p>
+            <div class="flex-row mt-3">
+              <a href="contacts.html#cabinet" class="btn btn--primary">Войти в кабинет</a>
+              <a href="index.html" class="btn btn--outline">На главную</a>
+            </div>
+          </div>
+        </div>
+
+        <div data-show-for="admin">
+          <div class="flex-head">
+            <div>
+              <span class="kicker">Данные центра</span>
+              <h1>Управление</h1>
+            </div>
+            <button type="button" class="btn btn--coral btn--sm" id="addServiceBtn">+ Добавить направление</button>
+          </div>
+
+          <div class="filter-tabs" role="tablist" aria-label="Разделы данных">
+            <button type="button" class="filter-tab is-active" data-tab="services" role="tab" aria-selected="true">Направления</button>
+            <button type="button" class="filter-tab" data-tab="gallery" role="tab" aria-selected="false">Фото с занятий</button>
+            <button type="button" class="filter-tab" data-tab="reviews" role="tab" aria-selected="false">Отзывы</button>
+            <button type="button" class="filter-tab" data-tab="questions" role="tab" aria-selected="false">Вопросы</button>
+            <button type="button" class="filter-tab" data-tab="users" role="tab" aria-selected="false">Пользователи</button>
+          </div>
+
+          <div id="tab-services" class="admin-tab">
+            <div class="tbl-wrap">
+              <table class="tbl">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Название</th>
+                    <th>Возраст</th>
+                    <th>Длит.</th>
+                    <th>Абонемент</th>
+                    <th>Разовое</th>
+                    <th>Действия</th>
+                  </tr>
+                </thead>
+                <tbody id="adminServicesBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="tab-gallery" class="admin-tab" style="display:none;">
+            <div class="tbl-wrap">
+              <table class="tbl">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Подпись</th>
+                    <th>Описание и направление</th>
+                    <th>Файл</th>
+                  </tr>
+                </thead>
+                <tbody id="adminGalleryBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="tab-reviews" class="admin-tab" style="display:none;">
+            <div class="tbl-wrap">
+              <table class="tbl">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Автор</th>
+                    <th>Ребёнок</th>
+                    <th>Направление</th>
+                    <th>Дата</th>
+                    <th>Текст</th>
+                  </tr>
+                </thead>
+                <tbody id="adminReviewsBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="tab-questions" class="admin-tab" style="display:none;">
+            <div class="tbl-wrap">
+              <table class="tbl">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Имя</th>
+                    <th>Контакт</th>
+                    <th>Дата</th>
+                    <th>Статус</th>
+                    <th>Вопрос</th>
+                  </tr>
+                </thead>
+                <tbody id="adminQuestionsBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="tab-users" class="admin-tab" style="display:none;">
+            <div class="tbl-wrap">
+              <table class="tbl">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Имя</th>
+                    <th>Email</th>
+                    <th>Телефон</th>
+                    <th>Роль</th>
+                  </tr>
+                </thead>
+                <tbody id="adminUsersBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wave-sep" aria-hidden="true">
+        <svg viewBox="0 0 1440 70" preserveAspectRatio="none">
+          <path d="M0,36 C360,78 1080,-10 1440,38 L1440,70 L0,70 Z" fill="#FBF8F1"/>
+        </svg>
+      </div>
+    </section>
+  </main>
+
+  <div class="dlg-backdrop" id="serviceDlg" aria-hidden="true">
+    <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="serviceDlgTitle">
+      <div class="dlg__top">
+        <h3 id="serviceDlgTitle">Новое направление</h3>
+        <button type="button" class="dlg__close" data-close-dlg="serviceDlg" aria-label="Закрыть">&times;</button>
+      </div>
+      <form id="serviceForm">
+        <input type="hidden" name="id" />
+        <div class="field">
+          <label for="srvTitle" class="field__label">Название *</label>
+          <input type="text" id="srvTitle" name="title" class="input" required />
+        </div>
+        <div class="grid-2" style="gap:0.75rem;">
+          <div class="field">
+            <label for="srvAgeLabel" class="field__label">Возраст (текст) *</label>
+            <input type="text" id="srvAgeLabel" name="age_label" class="input" placeholder="2,5 – 4 года" required />
+          </div>
+          <div class="field">
+            <label for="srvAgeGroup" class="field__label">Группа возраста *</label>
+            <select id="srvAgeGroup" name="age_group" class="select">
+              <option value="1-2.5">1 – 2,5 года</option>
+              <option value="2.5-4">2,5 – 4 года</option>
+              <option value="4-6">4 – 6 лет</option>
+              <option value="6+">6+ лет</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-2" style="gap:0.75rem;">
+          <div class="field">
+            <label for="srvDuration" class="field__label">Длительность (мин) *</label>
+            <input type="number" id="srvDuration" name="duration_min" class="input" min="15" step="5" value="45" required />
+          </div>
+          <div class="field">
+            <label for="srvMonth" class="field__label">Абонемент (₽) *</label>
+            <input type="number" id="srvMonth" name="price_month" class="input" min="0" step="50" value="4800" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="srvSingle" class="field__label">Разовое занятие (₽) *</label>
+          <input type="number" id="srvSingle" name="price_single" class="input" min="0" step="50" value="1100" required />
+        </div>
+        <div class="field">
+          <label for="srvSummary" class="field__label">Описание *</label>
+          <textarea id="srvSummary" name="summary" class="textarea" required></textarea>
+        </div>
+        <div class="flex-row mt-3" style="justify-content:space-between;">
+          <button type="button" class="btn btn--ghost" data-close-dlg="serviceDlg">Отмена</button>
+          <button type="submit" class="btn btn--primary">Сохранить</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="dlg-backdrop" id="deleteDlg" aria-hidden="true">
+    <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="deleteDlgTitle" style="max-width:400px;">
+      <div class="dlg__top">
+        <h3 id="deleteDlgTitle">Удалить позицию?</h3>
+        <button type="button" class="dlg__close" data-close-dlg="deleteDlg" aria-label="Закрыть">&times;</button>
+      </div>
+      <p class="text-muted" id="deleteDlgText" style="font-size:var(--fs-sm);"></p>
+      <div class="flex-row mt-3" style="justify-content:space-between;">
+        <button type="button" class="btn btn--ghost" data-close-dlg="deleteDlg">Отмена</button>
+        <button type="button" class="btn btn--danger" id="confirmDeleteBtn">Удалить</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__bottom" style="padding-top:0;">
+        <span>Kids Club 56 — Управление.</span>
+        <a href="contacts.html#cabinet" class="text-muted">Личный кабинет</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Отзывы родителей — Kids Club 56</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body data-role="guest">
+  <header class="topbar" id="topbar">
+    <div class="container topbar__inner">
+      <a href="index.html" class="brand" aria-label="Kids Club 56 — главная">
+        <img src="assets/logo.png" alt="Логотип Kids Club 56" class="brand__logo" />
+        <span>
+          <span class="brand__text">Kids Club 56</span>
+          <span class="brand__city">Оренбург • ул. Уральская, 2/14</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Основное меню">
+        <a href="index.html" class="nav__link">Главная</a>
+        <a href="services.html" class="nav__link">Направления</a>
+        <a href="reviews.html" class="nav__link is-active" aria-current="page">Отзывы</a>
+        <a href="contacts.html" class="nav__link">Контакты</a>
+        <a href="admin.html" class="nav__link" data-show-for="admin">Админ</a>
+      </nav>
+
+      <div class="topbar__actions">
+        <a href="#write-review" class="btn btn--primary btn--sm btn--hide-sm">Написать отзыв</a>
+        <a href="contacts.html#cabinet" class="btn btn--outline btn--sm btn--hide-sm" data-show-for="guest">Войти</a>
+        <button type="button" class="burger" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false" aria-controls="drawer">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="Меню">
+      <div class="flex-row" style="justify-content:space-between;">
+        <span class="brand__text">Kids Club 56</span>
+        <button type="button" class="dlg__close" id="closeDrawerBtn" aria-label="Закрыть меню">&times;</button>
+      </div>
+      <ul class="drawer__list">
+        <li><a href="index.html" class="nav__link">Главная</a></li>
+        <li><a href="services.html" class="nav__link">Направления</a></li>
+        <li><a href="reviews.html" class="nav__link is-active">Отзывы</a></li>
+        <li><a href="contacts.html" class="nav__link">Контакты</a></li>
+        <li data-show-for="admin"><a href="admin.html" class="nav__link">Админ</a></li>
+      </ul>
+      <div style="margin-top:auto;">
+        <a href="#write-review" class="btn btn--primary" style="width:100%;">Написать отзыв</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section class="section section--green-band">
+      <div class="container">
+        <div class="mb-3">
+          <span class="kicker kicker--light">Отзывы родителей</span>
+          <h1>Что говорят семьи</h1>
+          <p class="lead-muted" style="color:rgba(255,255,255,0.88);">
+            Отфильтруйте отзывы по направлению или оставьте свой отзыв ниже.
+          </p>
+        </div>
+
+        <div class="filter-tabs" id="reviewServiceFilter" role="tablist" aria-label="Фильтр по направлению">
+          <button type="button" class="filter-tab is-active" data-review-service="all">Все направления</button>
+        </div>
+
+        <div class="grid-3" id="allReviewsGrid"></div>
+      </div>
+
+      <div class="wave-sep" aria-hidden="true">
+        <svg viewBox="0 0 1440 70" preserveAspectRatio="none">
+          <path d="M0,36 C360,78 1080,-10 1440,38 L1440,70 L0,70 Z" fill="#FBF8F1"/>
+        </svg>
+      </div>
+    </section>
+
+    <section class="section" id="write-review">
+      <div class="container">
+        <div class="form-panel" style="max-width:720px; margin-inline:auto;">
+          <h2 class="mb-1" style="font-size:var(--fs-xl);">Оставить свой отзыв</h2>
+          <p class="text-muted mb-3" style="font-size:var(--fs-sm);">
+            Отзыв сохраняется в базе и сразу появляется в общем списке.
+          </p>
+
+          <form data-review-form>
+            <div class="grid-2" style="gap:0.9rem;">
+              <div class="field">
+                <label for="pageRevAuthor" class="field__label">Ваше имя *</label>
+                <input type="text" id="pageRevAuthor" name="author_name" class="input" placeholder="Например, Ольга" required />
+              </div>
+              <div class="field">
+                <label for="pageRevChild" class="field__label">Ребёнок / возраст</label>
+                <input type="text" id="pageRevChild" name="child_info" class="input" placeholder="Например, дочка, 4 года" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="pageRevService" class="field__label">Направление</label>
+              <select id="pageRevService" name="service_id" class="select"></select>
+            </div>
+
+            <div class="field">
+              <label for="pageRevText" class="field__label">Текст отзыва *</label>
+              <textarea id="pageRevText" name="comment_text" class="textarea" placeholder="Ваш отзыв..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn--coral">Добавить отзыв</button>
+            <p class="review-auth-note mt-2" data-show-for="guest">
+              Оставлять отзывы могут только авторизованные родители и администратор. <a href="contacts.html#cabinet">Войти в кабинет</a>.
+            </p>
+          </form>
+        </div>
+      </div>
+
+      <div class="wave-sep" aria-hidden="true">
+        <svg viewBox="0 0 1440 70" preserveAspectRatio="none">
+          <path d="M0,25 C420,75 1020,-15 1440,35 L1440,70 L0,70 Z" fill="#FBF8F1"/>
+        </svg>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__bottom" style="padding-top:0;">
+        <span>Kids Club 56. г. Оренбург, ул. Уральская, 2/14.</span>
+        <a href="contacts.html#cabinet" class="text-muted">Личный кабинет</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
